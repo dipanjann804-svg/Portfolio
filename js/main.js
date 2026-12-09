@@ -41,12 +41,20 @@
     navToggle.addEventListener("click", () => {
       const isOpen = navToggle.getAttribute("aria-expanded") === "true";
       setMenuState(!isOpen);
+      window.requestAnimationFrame(() => syncNavPill(true));
     });
 
     navLinks.forEach((link) => link.addEventListener("click", closeMenu));
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeMenu();
+      if (event.key !== "Escape") return;
+
+      const wasOpen = navToggle.getAttribute("aria-expanded") === "true";
+      closeMenu();
+
+      if (wasOpen && navPanel.contains(document.activeElement)) {
+        navToggle.focus();
+      }
     });
 
     document.addEventListener("click", (event) => {
@@ -62,6 +70,68 @@
       desktopQuery.addEventListener("change", handleDesktop);
     } else if (typeof desktopQuery.addListener === "function") {
       desktopQuery.addListener(handleDesktop);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Sliding active navigation pill
+     ------------------------------------------------------------------------ */
+
+  const navPill = document.querySelector(".nav__pill");
+
+  const syncNavPill = (animate) => {
+    if (!navPill || !navPanel) return;
+
+    const active = navPanel.querySelector(".nav__link.is-active");
+
+    if (!active) {
+      navPill.classList.remove("is-ready");
+      return;
+    }
+
+    /* Walk the offset chain: it ignores transforms from the menu animation. */
+    let left = 0;
+    let top = 0;
+    let node = active;
+    let guard = 0;
+
+    while (node && node !== navPanel && guard < 8) {
+      left += node.offsetLeft;
+      top += node.offsetTop;
+      node = node.offsetParent;
+      guard += 1;
+    }
+
+    if (node !== navPanel) {
+      const panelRect = navPanel.getBoundingClientRect();
+      const linkRect = active.getBoundingClientRect();
+      left = linkRect.left - panelRect.left;
+      top = linkRect.top - panelRect.top;
+    }
+
+    if (animate === false) navPill.style.transition = "none";
+
+    navPill.style.width = active.offsetWidth + "px";
+    navPill.style.height = active.offsetHeight + "px";
+    navPill.style.transform = "translate3d(" + left + "px," + top + "px,0)";
+
+    if (animate === false) {
+      void navPill.offsetWidth;
+      window.requestAnimationFrame(() => {
+        navPill.style.transition = "";
+      });
+    }
+
+    window.requestAnimationFrame(() => navPill.classList.add("is-ready"));
+  };
+
+  if (navPill) {
+    syncNavPill(false);
+    window.addEventListener("load", () => syncNavPill(true));
+    window.addEventListener("resize", () => syncNavPill(true), { passive: true });
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => syncNavPill(true));
     }
   }
 
@@ -118,6 +188,8 @@
               link.removeAttribute("aria-current");
             }
           });
+
+          syncNavPill(true);
         });
       },
       { rootMargin: "-45% 0px -50% 0px", threshold: 0 }

@@ -1,0 +1,128 @@
+    <!-- Projects -->
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">03 — Projects</p>
+            <h2 id="projects-title">Selected work</h2>
+          </div>
+          <p class="section-head__aside">
+            Security, forensics and AI builds. Hover a title for a preview, or open a project to read
+            the details, stack and links.
+          </p>
+        </div>
+
+        <div class="project-list-wrap" data-project-list data-reveal>
+          <ol class="project-list">
+            <li class="project" data-project="vault">
+              <a class="project__link" href="projects.html#secure-vault" data-project-link>
+                <span class="project__index" aria-hidden="true">01</span>
+                <span class="project__body">
+                  <span class="project__title">Secure Vault System</span>
+                  <span class="project__meta">Credential vault · Auth · Live web app</span>
+                </span>
+                <span class="project__tag">Security</span>
+                <span class="project__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+              </a>
+            </li>
+
+            <li class="project" data-project="phishing">
+              <a class="project__link" href="projects.html#phishing-detection" data-project-link>
+                <span class="project__index" aria-hidden="true">02</span>
+                <span class="project__body">
+                  <span class="project__title">Phishing Email Detection</span>
+                  <span class="project__meta">Email analysis · Risk verdict · Live web app</span>
+                </span>
+                <span class="project__tag">AI · Security</span>
+                <span class="project__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+              </a>
+            </li>
+
+            <li class="project" data-project="password">
+              <a class="project__link" href="projects.html#password-generator" data-project-link>
+                <span class="project__index" aria-hidden="true">03</span>
+                <span class="project__body">
+                  <span class="project__title">Password Generator</span>
+                  <span class="project__meta">Browser tool · Length and character controls</span>
+                </span>
+                <span class="project__tag">Web</span>
+                <span class="project__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+              </a>
+            </li>
+
+            <li class="project" data-project="netraksha">
+              <a class="project__link" href="projects.html#netraksha" data-project-link>
+                <span class="project__index" aria-hidden="true">04</span>
+                <span class="project__body">
+                  <span class="project__title">Netraksha</span>
+                  <span class="project__meta">Fake identity and document screening · Smart India Hackathon 2026</span>
+                </span>
+                <span class="project__tag">AI · Forensics</span>
+                <span class="project__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+              </a>
+            </li>
+
+            <li class="project" data-project="assembly">
+              <a class="project__link" href="projects.html#assembly" data-project-link>
+                <span class="project__index" aria-hidden="true">05</span>
+                <span class="project__body">
+                  <span class="project__title">Assembly</span>
+                  <span class="project__meta">Multi-agent AI workspace · Open source contributor</span>
+                </span>
+                <span class="project__tag">Open source</span>
+                <span class="project__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+              </a>
+            </li>
+          </ol>
+
+          <div class="project-preview" aria-hidden="true">
+            <img data-project-preview src="assets/previews/secure-vault.jpg" alt="" width="1000" height="540" loading="lazy" decoding="async">
+          </div>
+        </div>
+
+        <p class="projects-note" data-reveal>
+          Preview images are abstract artwork, not screenshots. Every project opens a detail view
+          with its stack and links.
+        </p>
+      </div>
+    </section>
+
+    <dialog class="project-modal" id="project-modal" aria-labelledby="project-modal-title">
+      <div class="project-modal__inner">
+        <button class="project-modal__close" type="button" data-modal-close aria-label="Close project details">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+
+        <div class="project-modal__media">
+          <img data-modal-image src="assets/previews/secure-vault.jpg" alt="" width="1000" height="540">
+        </div>
+
+        <p class="project-modal__kicker" data-modal-kicker></p>
+        <h2 id="project-modal-title" data-modal-title></h2>
+        <p class="project-modal__copy" data-modal-copy></p>
+
+        <div class="project-modal__grid">
+          <div>
+            <h3>Highlights</h3>
+            <ul class="project-modal__features" data-modal-features></ul>
+          </div>
+          <div>
+            <h3>Stack</h3>
+            <ul class="project-modal__stack" data-modal-stack></ul>
+          </div>
+        </div>
+
+        <div class="project-modal__links" data-modal-links></div>
+        <p class="project-modal__note">Preview artwork, not a screenshot.</p>
+      </div>
+    </dialog>
