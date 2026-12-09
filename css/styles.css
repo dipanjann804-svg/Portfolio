@@ -2637,3 +2637,149 @@ html:not(.js) .mask-line__inner {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   Motion layer — eight signature animations
+   ========================================================================== */
+
+/* 1. Soft cursor spotlight ------------------------------------------------ */
+
+.spotlight {
+  background: radial-gradient(
+    320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(184, 217, 87, 0.22),
+    rgba(213, 161, 142, 0.07) 42%,
+    transparent 72%
+  );
+}
+
+/* 2. Text reveal ---------------------------------------------------------- */
+
+[data-reveal].is-visible,
+.mask-line__inner {
+  will-change: transform, opacity;
+}
+
+/* 3. Floating project previews -------------------------------------------- */
+
+.p-card__icon {
+  animation: tile-float 7s ease-in-out infinite;
+}
+
+.card-grid .p-card:nth-child(2) .p-card__icon {
+  animation-delay: -1.4s;
+}
+
+.card-grid .p-card:nth-child(3) .p-card__icon {
+  animation-delay: -2.8s;
+}
+
+.card-grid .p-card:nth-child(4) .p-card__icon {
+  animation-delay: -4.2s;
+}
+
+.card-grid .p-card:nth-child(5) .p-card__icon {
+  animation-delay: -5.6s;
+}
+
+.p-card:hover .p-card__icon {
+  background: rgba(184, 217, 87, 0.3);
+  color: var(--ink);
+}
+
+@keyframes tile-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+/* 4. Floating gradient shapes --------------------------------------------- */
+
+.page-glow span:nth-child(3) {
+  bottom: -12vw;
+  left: 34vw;
+  width: 28vw;
+  height: 28vw;
+  background: radial-gradient(circle, rgba(184, 217, 87, 0.22), transparent 70%);
+  animation: drift-c 38s ease-in-out infinite alternate;
+}
+
+@keyframes drift-c {
+  to {
+    transform: translate3d(-4vw, -6vh, 0) scale(1.12);
+  }
+}
+
+/* 5. Infinite skills marquee ---------------------------------------------- */
+
+.marquee__track {
+  animation-timing-function: linear;
+}
+
+/* 6. Staggered scroll reveal ---------------------------------------------- */
+
+[data-reveal] {
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  transition-delay: var(--delay, 0ms);
+}
+
+/* 7. Magnetic pill buttons ------------------------------------------------ */
+
+.btn,
+.p-card__go,
+.magnetic {
+  will-change: transform;
+}
+
+/* 8. Animated underline --------------------------------------------------- */
+
+.footer-links a,
+.p-card__link,
+.link-arrow,
+main p a {
+  background-image: linear-gradient(var(--lime), var(--lime));
+  background-repeat: no-repeat;
+  background-position: 0 calc(100% - 1px);
+  background-size: 0% 2px;
+  text-decoration: none;
+  transition: background-size 0.45s var(--ease-out), color 0.25s var(--ease),
+    gap 0.25s var(--ease);
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible,
+.p-card__link:hover,
+.p-card__link:focus-visible {
+  text-decoration: none;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible,
+.p-card__link:hover,
+.p-card__link:focus-visible,
+.link-arrow:hover,
+.link-arrow:focus-visible,
+main p a:hover,
+main p a:focus-visible {
+  background-size: 100% 2px;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-card__icon,
+  .page-glow span {
+    animation: none !important;
+  }
+
+  .footer-links a,
+  .p-card__link,
+  .link-arrow,
+  main p a {
+    background-size: 100% 2px;
+  }
+}

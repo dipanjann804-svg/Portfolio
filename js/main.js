@@ -204,6 +204,25 @@
 
   const revealElements = Array.from(document.querySelectorAll("[data-reveal]"));
 
+  /* Stagger siblings inside a grid so they arrive one after another. */
+  const staggerGroups = new Map();
+
+  revealElements.forEach((element) => {
+    const parent = element.parentElement;
+    if (!parent) return;
+    if (!staggerGroups.has(parent)) staggerGroups.set(parent, []);
+    staggerGroups.get(parent).push(element);
+  });
+
+  staggerGroups.forEach((list) => {
+    if (list.length < 2) return;
+
+    list.forEach((element, index) => {
+      if (element.style.getPropertyValue("--delay")) return;
+      element.style.setProperty("--delay", Math.min(index, 6) * 70 + "ms");
+    });
+  });
+
   if ("IntersectionObserver" in window && motionOK()) {
     const revealObserver = new IntersectionObserver(
       (entries, observer) => {
@@ -374,7 +393,13 @@
      ------------------------------------------------------------------------ */
 
   if (pointerOK()) {
-    const magnets = Array.from(document.querySelectorAll(".magnetic"));
+    const magnets = Array.from(
+      new Set([
+        ...document.querySelectorAll(".magnetic"),
+        ...document.querySelectorAll(".btn"),
+        ...document.querySelectorAll(".p-card__go"),
+      ])
+    );
     const strength = 0.22;
 
     magnets.forEach((magnet) => {
