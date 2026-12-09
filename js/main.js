@@ -558,4 +558,130 @@
       window.location.href = mailto;
     });
   }
+
+  /* ------------------------------------------------------------------------
+     Masked typography reveal — split headings into lines, then unmask
+     ------------------------------------------------------------------------ */
+
+  const splitHeading = (heading) => {
+    if (heading.dataset.maskReady === "true") return;
+    if (!heading.textContent.trim()) return;
+
+    const nodes = Array.from(heading.childNodes);
+    const words = [];
+
+    nodes.forEach((node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        node.textContent.split(/\s+/).forEach((word) => {
+          if (!word) return;
+          const span = document.createElement("span");
+          span.style.display = "inline-block";
+          span.textContent = word;
+          words.push(span);
+        });
+      } else if (node.nodeType === Node.ELEMENT_NODE) {
+        words.push(node.cloneNode(true));
+      }
+    });
+
+    if (!words.length) return;
+
+    heading.textContent = "";
+
+    words.forEach((word, index) => {
+      heading.appendChild(word);
+      if (index < words.length - 1) heading.appendChild(document.createTextNode(" "));
+    });
+
+    const lines = [];
+    let currentTop = null;
+
+    words.forEach((word) => {
+      const top = word.offsetTop;
+
+      if (currentTop === null || Math.abs(top - currentTop) > 2) {
+        lines.push([]);
+        currentTop = top;
+      }
+
+      lines[lines.length - 1].push(word);
+    });
+
+    heading.textContent = "";
+
+    lines.forEach((lineWords, index) => {
+      const line = document.createElement("span");
+      line.className = "mask-line";
+
+      const inner = document.createElement("span");
+      inner.className = "mask-line__inner";
+      inner.style.setProperty("--line-i", String(index));
+
+      lineWords.forEach((word, wordIndex) => {
+        inner.appendChild(word);
+        if (wordIndex < lineWords.length - 1) inner.appendChild(document.createTextNode(" "));
+      });
+
+      line.appendChild(inner);
+      heading.appendChild(line);
+    });
+
+    heading.dataset.maskReady = "true";
+    heading.classList.add("is-masked");
+  };
+
+  const maskedHeadings = Array.from(
+    document.querySelectorAll(".page-intro h1, .section-head h2")
+  );
+
+  if (motionOK() && maskedHeadings.length) {
+    const revealMasked = () => {
+      maskedHeadings.forEach(splitHeading);
+
+      if (!("IntersectionObserver" in window)) {
+        maskedHeadings.forEach((heading) => heading.classList.add("is-revealed"));
+        return;
+      }
+
+      const maskObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-revealed");
+            maskObserver.unobserve(entry.target);
+          });
+        },
+        { rootMargin: "0px 0px -10% 0px", threshold: 0.12 }
+      );
+
+      maskedHeadings.forEach((heading) => maskObserver.observe(heading));
+    };
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => window.requestAnimationFrame(revealMasked));
+    } else {
+      revealMasked();
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Vertical scroll progress rail
+     ------------------------------------------------------------------------ */
+
+  const rail = document.createElement("div");
+  rail.className = "scroll-rail";
+  rail.setAttribute("aria-hidden", "true");
+  rail.innerHTML = '<span class="scroll-rail__bar"></span><span class="scroll-rail__marker"></span>';
+  document.body.appendChild(rail);
+
+  const updateRail = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+    rail.style.setProperty("--progress", ratio.toFixed(4));
+  };
+
+  window.addEventListener("scroll", updateRail, { passive: true });
+  window.addEventListener("resize", updateRail, { passive: true });
+  window.addEventListener("load", updateRail);
+  updateRail();
 })();
