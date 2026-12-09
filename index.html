@@ -4,23 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Dipanjan Nandi — Cybersecurity &amp; AI Developer</title>
-  <meta name="description" content="Portfolio of Dipanjan Nandi, a security-focused Computer Science undergraduate building AI-powered threat intelligence, forensic tooling and identity verification systems.">
+  <title>Dipanjan Nandi — Cybersecurity, AI &amp; Software Engineer</title>
+  <meta name="description" content="Portfolio of Dipanjan Nandi — cybersecurity enthusiast, AI developer, software engineer and digital forensics explorer building privacy-first security tools and AI-driven analytics.">
   <meta name="author" content="Dipanjan Nandi">
-  <meta name="theme-color" content="#f3f7f6">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#08090c">
+  <meta name="color-scheme" content="dark">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Dipanjan Nandi">
-  <meta property="og:title" content="Dipanjan Nandi — Cybersecurity &amp; AI Developer">
+  <meta property="og:title" content="Dipanjan Nandi — Cybersecurity, AI &amp; Software Engineer">
   <meta property="og:description" content="Security-first web tools, email forensics and AI-driven document screening.">
   <meta property="og:image" content="assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Dipanjan Nandi — Cybersecurity &amp; AI Developer">
+  <meta name="twitter:title" content="Dipanjan Nandi — Cybersecurity, AI &amp; Software Engineer">
   <meta name="twitter:description" content="Security-first web tools, email forensics and AI-driven document screening.">
   <meta name="twitter:image" content="assets/og-image.png">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Instrument+Serif:ital@1&amp;display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <noscript>
     <style>
@@ -35,13 +38,15 @@
 
         .nav__panel {
           position: static;
-          display: block;
+          display: flex;
           width: 100%;
           margin-top: 8px;
           padding: 0;
           border: 0;
           background: transparent;
-          box-shadow: none;
+          opacity: 1;
+          visibility: visible;
+          transform: none;
         }
 
         .nav__list {
@@ -52,7 +57,7 @@
 
         .nav__link {
           padding: 8px 12px;
-          font-size: 0.95rem;
+          border: 0;
         }
       }
     </style>
@@ -98,11 +103,17 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-glow" aria-hidden="true"><span></span><span></span></div>
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
   <header class="site-header">
     <nav class="nav" aria-label="Primary">
-      <a class="nav__brand" href="index.html" aria-label="dipanjan.dev — Dipanjan Nandi, home">
+      <a class="nav__brand" href="#home" aria-label="Dipanjan Nandi — home">
         <span class="nav__mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.8 3 8.6 7 10 4-1.4 7-5.2 7-10V6l-7-3Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.8 3 8.6 7 10 4-1.4 7-5.2 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
         </span>
         <span class="nav__word">dipanjan<span>.dev</span></span>
       </a>
@@ -114,72 +125,292 @@
 
       <div class="nav__panel" id="primary-menu">
         <ul class="nav__list">
-          <li><a class="nav__link is-active" href="index.html" aria-current="page">Home</a></li>
-          <li><a class="nav__link" href="projects.html">Projects</a></li>
-          <li><a class="nav__link" href="about.html">About</a></li>
-          <li><a class="nav__link" href="certificates.html">Certificates</a></li>
-          <li><a class="nav__link" href="contact.html">Contact</a></li>
+          <li><a class="nav__link is-active" href="#home">Home</a></li>
+          <li><a class="nav__link" href="#about">About</a></li>
+          <li><a class="nav__link" href="#skills">Skills</a></li>
+          <li><a class="nav__link" href="#projects">Projects</a></li>
+          <li><a class="nav__link" href="#experience">Experience</a></li>
+          <li><a class="nav__link" href="#contact">Contact</a></li>
         </ul>
+        <a class="nav__resume" href="assets/Dipanjan-Nandi-CV.pdf" download="Dipanjan-Nandi-CV.pdf" type="application/pdf">Résumé</a>
       </div>
-
     </nav>
   </header>
 
   <main id="main">
     <!-- Hero -->
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="container hero__grid">
         <div class="hero__copy">
-          <p class="badge"><span class="status-dot" aria-hidden="true"></span>Open to internships &amp; collaborations</p>
-          <p class="hero__hi">Hi, I'm</p>
-          <h1 class="hero__name" id="hero-title">Dipanjan Nandi</h1>
-          <p class="hero__role">Cybersecurity · Forensics · AI Analytics</p>
-          <p class="hero__lead">
-            I build privacy-first security tools and AI-driven analytics, turning research ideas
-            into working prototypes.
+          <p class="hero__badge" data-reveal>
+            <span class="status-dot" aria-hidden="true"></span>
+            Open to internships &amp; collaborations
           </p>
 
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="projects.html">
+          <h1 class="hero__name" id="hero-title" data-reveal style="--delay: 60ms">
+            Dipanjan
+            <span>Nandi</span>
+          </h1>
+
+          <p class="hero__role" data-reveal style="--delay: 120ms">
+            <span class="role-switch" aria-hidden="true">
+              <span class="role-switch__item is-active">Cybersecurity Enthusiast</span>
+              <span class="role-switch__item">AI Developer</span>
+              <span class="role-switch__item">Software Engineer</span>
+              <span class="role-switch__item">Digital Forensics Explorer</span>
+            </span>
+            <span class="sr-only">Cybersecurity enthusiast, AI developer, software engineer and digital forensics explorer.</span>
+          </p>
+
+          <p class="hero__lead" data-reveal style="--delay: 180ms">
+            I am a Computer Science undergraduate who builds for the defensive side of security:
+            forensic tooling, privacy-first web systems and AI-driven analytics. I turn research
+            ideas into working prototypes that make technical risk easy to understand.
+          </p>
+
+          <div class="hero__actions" data-reveal style="--delay: 240ms">
+            <a class="btn btn--primary magnetic" href="#projects">
               View projects
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <a class="btn btn--outline" href="assets/Dipanjan-Nandi-CV.pdf" download="Dipanjan-Nandi-CV.pdf" type="application/pdf">
-              Download CV
+              Download résumé
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
             </a>
+
+            <div class="hero__socials">
+              <a class="social-icon" href="https://github.com/dipanjann804-svg" target="_blank" rel="noopener noreferrer" aria-label="Dipanjan Nandi on GitHub (opens in a new tab)">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.34 1.12 2.91.86.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9v2.82c0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+              </a>
+              <a class="social-icon" href="https://www.linkedin.com/in/dipanjan-nandi-754028374" target="_blank" rel="noopener noreferrer" aria-label="Dipanjan Nandi on LinkedIn (opens in a new tab)">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 5a1.94 1.94 0 1 1 0 3.88 1.94 1.94 0 0 1 0-3.88ZM5.3 10.2h3.3V19H5.3v-8.8Zm5.4 0h3.16v1.2h.05c.44-.83 1.52-1.7 3.13-1.7 3.35 0 3.97 2.2 3.97 5.06V19h-3.3v-3.75c0-.9-.02-2.06-1.25-2.06-1.25 0-1.44.98-1.44 1.99V19h-3.32v-8.8Z"/></svg>
+              </a>
+              <a class="social-icon" href="mailto:dipanjann804@gmail.com" aria-label="Email Dipanjan Nandi">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
+              </a>
+            </div>
           </div>
 
-          <dl class="hero__stats">
-            <div>
-              <dt>03</dt>
-              <dd>Internships &amp; job simulations</dd>
-            </div>
-            <div>
-              <dt>02</dt>
-              <dd>SIH 2026 build</dd>
-            </div>
-            <div>
-              <dt>04</dt>
-              <dd>Verified credentials</dd>
-            </div>
-          </dl>
+          <a class="hero__scroll" href="#about" data-reveal style="--delay: 300ms">
+            <span class="hero__scroll-line" aria-hidden="true"></span>
+            Scroll to explore
+          </a>
         </div>
 
-        <div class="hero__media">
-          <span class="hero__ring" aria-hidden="true"></span>
-          <span class="hero__blob" aria-hidden="true"></span>
-
+        <div class="hero__media" data-reveal style="--delay: 200ms">
           <figure class="photo-card">
             <div class="photo-card__frame">
-              <img src="assets/profile.jpg" alt="Dipanjan Nandi" width="900" height="1200" loading="eager" decoding="async">
+              <img src="assets/profile.jpg" alt="Portrait of Dipanjan Nandi" width="900" height="1200" loading="eager" decoding="async">
             </div>
           </figure>
 
-          <div class="float-card float-card--status">
+          <div class="float-card">
             <p class="float-card__title"><span class="status-dot" aria-hidden="true"></span>Open to work</p>
-            <p class="float-card__meta">Remote / Hybrid</p>
+            <p class="float-card__meta">Remote / Hybrid · West Bengal</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">01 — About</p>
+            <h2 id="about-title">Security-first, by design.</h2>
+          </div>
+          <p class="section-head__aside">A Computer Science undergraduate who builds for the defensive side of security: forensic tooling, safe defaults and interfaces that make risk understandable.</p>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-story" data-reveal>
+            <p class="about-story__lead">
+              I am an analytical, security-focused Computer Science undergraduate at Guru Nanak
+              Institute of Technology (MAKAUT), with hands-on experience in cybersecurity
+              operations, vulnerability analysis and GenAI-driven data analytics.
+            </p>
+            <p>
+              I architect modular microservices in Python, C and C++, and I have built Smart India
+              Hackathon systems for forensic email threat intelligence and fake identity screening.
+              I care about explainable security: turning forensic signals into clear, actionable
+              decisions instead of black-box scores.
+            </p>
+            <p>
+              My path started with C and C++ fundamentals, moved through web development, and then
+              to defensive security and applied AI. Each project pushed me to understand how an
+              attacker thinks, so the tool I build can answer them.
+            </p>
+
+            <dl class="about-facts">
+              <div>
+                <dt>Based in</dt>
+                <dd>West Bengal, India</dd>
+              </div>
+              <div>
+                <dt>Studying</dt>
+                <dd>Computer Science · GNIT (MAKAUT)</dd>
+              </div>
+              <div>
+                <dt>Focus</dt>
+                <dd>Cybersecurity · AI · Forensics</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd><span class="status-dot" aria-hidden="true"></span>Open to internships</dd>
+              </div>
+            </dl>
+          </div>
+
+          <ol class="about-focus">
+            <li data-reveal>
+              <span class="about-focus__index" aria-hidden="true">01</span>
+              <div>
+                <h3>Cybersecurity</h3>
+                <p>Threat detection, vulnerability assessment and system hardening, with OWASP fundamentals as the baseline.</p>
+              </div>
+            </li>
+            <li data-reveal style="--delay: 70ms">
+              <span class="about-focus__index" aria-hidden="true">02</span>
+              <div>
+                <h3>AI &amp; data</h3>
+                <p>Applied machine learning and GenAI analytics for risk profiling, document screening and OCR pipelines.</p>
+              </div>
+            </li>
+            <li data-reveal style="--delay: 140ms">
+              <span class="about-focus__index" aria-hidden="true">03</span>
+              <div>
+                <h3>Digital forensics</h3>
+                <p>Email header analysis, tamper detection and identity verification, reported in plain language.</p>
+              </div>
+            </li>
+            <li data-reveal style="--delay: 210ms">
+              <span class="about-focus__index" aria-hidden="true">04</span>
+              <div>
+                <h3>Software engineering</h3>
+                <p>Python and Flask services, React interfaces and REST APIs built for clarity and safe defaults.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">02 — Toolkit</p>
+            <h2 id="skills-title">Tools I build with</h2>
+          </div>
+          <p class="section-head__aside">Languages, frameworks and security practices I use across projects and coursework. Hover to pause the motion.</p>
+        </div>
+      </div>
+
+      <div class="marquee" data-reveal>
+        <div class="marquee__track">
+          <ul class="marquee__group">
+            <li>Python</li>
+            <li>JavaScript</li>
+            <li>TypeScript</li>
+            <li>C</li>
+            <li>React</li>
+            <li>Next.js</li>
+            <li>Flask</li>
+            <li>FastAPI</li>
+            <li>Node.js</li>
+          </ul>
+          <ul class="marquee__group" aria-hidden="true">
+            <li>Python</li>
+            <li>JavaScript</li>
+            <li>TypeScript</li>
+            <li>C</li>
+            <li>React</li>
+            <li>Next.js</li>
+            <li>Flask</li>
+            <li>FastAPI</li>
+            <li>Node.js</li>
+          </ul>
+          <ul class="marquee__group" aria-hidden="true">
+            <li>Python</li>
+            <li>JavaScript</li>
+            <li>TypeScript</li>
+            <li>C</li>
+            <li>React</li>
+            <li>Next.js</li>
+            <li>Flask</li>
+            <li>FastAPI</li>
+            <li>Node.js</li>
+          </ul>
+          <ul class="marquee__group" aria-hidden="true">
+            <li>Python</li>
+            <li>JavaScript</li>
+            <li>TypeScript</li>
+            <li>C</li>
+            <li>React</li>
+            <li>Next.js</li>
+            <li>Flask</li>
+            <li>FastAPI</li>
+            <li>Node.js</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="marquee marquee--reverse" data-reveal>
+        <div class="marquee__track">
+          <ul class="marquee__group">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>Tailwind CSS</li>
+            <li>SQL</li>
+            <li>PostgreSQL</li>
+            <li>Git</li>
+            <li>GitHub</li>
+            <li>Docker</li>
+            <li>AI / ML</li>
+            <li>Cybersecurity</li>
+            <li>Digital Forensics</li>
+          </ul>
+          <ul class="marquee__group" aria-hidden="true">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>Tailwind CSS</li>
+            <li>SQL</li>
+            <li>PostgreSQL</li>
+            <li>Git</li>
+            <li>GitHub</li>
+            <li>Docker</li>
+            <li>AI / ML</li>
+            <li>Cybersecurity</li>
+            <li>Digital Forensics</li>
+          </ul>
+          <ul class="marquee__group" aria-hidden="true">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>Tailwind CSS</li>
+            <li>SQL</li>
+            <li>PostgreSQL</li>
+            <li>Git</li>
+            <li>GitHub</li>
+            <li>Docker</li>
+            <li>AI / ML</li>
+            <li>Cybersecurity</li>
+            <li>Digital Forensics</li>
+          </ul>
+          <ul class="marquee__group" aria-hidden="true">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>Tailwind CSS</li>
+            <li>SQL</li>
+            <li>PostgreSQL</li>
+            <li>Git</li>
+            <li>GitHub</li>
+            <li>Docker</li>
+            <li>AI / ML</li>
+            <li>Cybersecurity</li>
+            <li>Digital Forensics</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -189,8 +420,9 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
-            <h2 id="work-title">Selected work</h2>
-            <p>Live security tools and hackathon builds, each with a working demo.</p>
+            <p class="eyebrow">Selected work</p>
+            <h2 id="work-title">Live tools and research builds</h2>
+            <p>Security, forensics and AI projects, each with a working demo or open source.</p>
           </div>
           <a class="link-arrow" href="projects.html">
             All projects
@@ -199,7 +431,7 @@
         </div>
 
         <div class="card-grid">
-          <article class="p-card p-card--mint" data-reveal>
+          <article class="p-card" data-reveal>
             <div class="p-card__top">
               <span class="p-card__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></svg>
@@ -220,7 +452,7 @@
             </ul>
           </article>
 
-          <article class="p-card p-card--butter" data-reveal style="--delay: 80ms">
+          <article class="p-card" data-reveal style="--delay: 80ms">
             <div class="p-card__top">
               <span class="p-card__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="m4 8 8 6 8-6"/><path d="M17 3.5 20.5 7 17 10.5"/></svg>
@@ -241,7 +473,7 @@
             </ul>
           </article>
 
-          <article class="p-card p-card--lilac" data-reveal style="--delay: 160ms">
+          <article class="p-card" data-reveal style="--delay: 160ms">
             <div class="p-card__top">
               <span class="p-card__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.8 3 8.6 7 10 4-1.4 7-5.2 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -250,7 +482,7 @@
                 <h3>Netraksha</h3>
                 <p class="p-card__meta">Smart India Hackathon 2026</p>
               </div>
-              <a class="p-card__go" href="projects.html" aria-label="Read more about Netraksha">
+              <a class="p-card__go" href="https://www.netraksha.xyz/" target="_blank" rel="noopener noreferrer" aria-label="Open the Netraksha live demo">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
               </a>
             </div>
@@ -262,24 +494,24 @@
             </ul>
           </article>
 
-          <article class="p-card p-card--blue" data-reveal style="--delay: 240ms">
+          <article class="p-card" data-reveal style="--delay: 240ms">
             <div class="p-card__top">
               <span class="p-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="10" r="3.5"/><path d="m12 13 6 6M16 17l1.5-1.5"/><path d="M4 20h6"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2.5"/><circle cx="6" cy="17.5" r="2.5"/><circle cx="18" cy="17.5" r="2.5"/><path d="M10.6 7.6 7.4 15.4M13.4 7.6l3.2 7.8M8.5 17.5h7"/></svg>
               </span>
               <div class="p-card__heading">
-                <h3>Password Generator</h3>
-                <p class="p-card__meta">Web tool</p>
+                <h3>Assembly</h3>
+                <p class="p-card__meta">Contributor · Open source</p>
               </div>
-              <a class="p-card__go" href="https://password-generator-sandy-phi.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the Password Generator live demo">
+              <a class="p-card__go" href="https://github.com/anubhab7105/Assembly" target="_blank" rel="noopener noreferrer" aria-label="Open the Assembly GitHub repository">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
               </a>
             </div>
-            <p class="p-card__copy">Strong, configurable passwords generated in the browser with length controls.</p>
+            <p class="p-card__copy">Local-first multi-agent AI workspace where specialised agents investigate and critique solutions.</p>
             <ul class="p-card__tags" aria-label="Technologies">
-              <li class="tag">JavaScript</li>
-              <li class="tag">HTML</li>
-              <li class="tag">CSS</li>
+              <li class="tag">Next.js</li>
+              <li class="tag">FastAPI</li>
+              <li class="tag">Multi-agent AI</li>
             </ul>
           </article>
         </div>
@@ -320,7 +552,7 @@
         <a href="https://www.linkedin.com/in/dipanjan-nandi-754028374" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://www.instagram.com/nandi_spi05/" target="_blank" rel="noopener noreferrer">Instagram</a>
         <a href="mailto:dipanjann804@gmail.com">Email</a>
-        <a href="#main">Back to top</a>
+        <a href="#home">Back to top</a>
       </div>
     </div>
   </footer>

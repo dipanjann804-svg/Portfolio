@@ -1,15 +1,22 @@
 (function () {
   "use strict";
 
+  const root = document.documentElement;
   const nav = document.querySelector(".nav");
   const navToggle = document.querySelector(".nav__toggle");
   const navPanel = document.querySelector(".nav__panel");
   const navLinks = Array.from(document.querySelectorAll(".nav__link"));
   const year = document.getElementById("year");
 
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
   if (year) {
     year.textContent = String(new Date().getFullYear());
   }
+
+  const motionOK = () => !reduceMotion.matches;
+  const pointerOK = () => finePointer.matches && motionOK();
 
   /* ------------------------------------------------------------------------
      Mobile navigation
@@ -59,28 +66,64 @@
   }
 
   /* ------------------------------------------------------------------------
-     Header background after scrolling
+     Header background, scroll progress, active section
      ------------------------------------------------------------------------ */
 
-  if (nav) {
-    let ticking = false;
+  const header = document.querySelector(".site-header");
+  const progress = document.querySelector(".scroll-progress");
+  const sections = Array.from(document.querySelectorAll("main section[id]"));
+  const anchorLinks = navLinks.filter((link) => (link.getAttribute("href") || "").startsWith("#"));
 
-    const updateHeader = () => {
-      nav.classList.toggle("is-scrolled", window.scrollY > 8);
-      ticking = false;
-    };
+  let ticking = false;
 
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (ticking) return;
-        ticking = true;
-        window.requestAnimationFrame(updateHeader);
+  const updateOnScroll = () => {
+    const scrolled = window.scrollY > 8;
+
+    if (header) header.classList.toggle("is-scrolled", scrolled);
+
+    if (progress) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+      progress.style.transform = "scaleX(" + ratio + ")";
+    }
+
+    ticking = false;
+  };
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(updateOnScroll);
+    },
+    { passive: true }
+  );
+
+  updateOnScroll();
+
+  if (sections.length && anchorLinks.length && "IntersectionObserver" in window) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.id;
+
+          navLinks.forEach((link) => {
+            const match = link.getAttribute("href") === "#" + id;
+            link.classList.toggle("is-active", match);
+            if (match) {
+              link.setAttribute("aria-current", "true");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
+        });
       },
-      { passive: true }
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
     );
 
-    updateHeader();
+    sections.forEach((section) => spy.observe(section));
   }
 
   /* ------------------------------------------------------------------------
@@ -88,9 +131,8 @@
      ------------------------------------------------------------------------ */
 
   const revealElements = Array.from(document.querySelectorAll("[data-reveal]"));
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+  if ("IntersectionObserver" in window && motionOK()) {
     const revealObserver = new IntersectionObserver(
       (entries, observer) => {
         entries.forEach((entry) => {
@@ -99,15 +141,206 @@
           observer.unobserve(entry.target);
         });
       },
-      {
-        threshold: 0.12,
-        rootMargin: "0px 0px -40px 0px",
-      }
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
     );
 
     revealElements.forEach((element) => revealObserver.observe(element));
   } else {
     revealElements.forEach((element) => element.classList.add("is-visible"));
+  }
+
+  /* ------------------------------------------------------------------------
+     Hero role rotation
+     ------------------------------------------------------------------------ */
+
+  const roleSwitch = document.querySelector(".role-switch");
+
+  if (roleSwitch) {
+    const roles = Array.from(roleSwitch.querySelectorAll(".role-switch__item"));
+
+    if (roles.length > 1) {
+      let index = 0;
+
+      const showNext = () => {
+        const current = roles[index];
+        index = (index + 1) % roles.length;
+        const next = roles[index];
+
+        current.classList.remove("is-active");
+        current.classList.add("is-leaving");
+        next.classList.remove("is-leaving");
+        next.classList.add("is-active");
+
+        window.setTimeout(() => current.classList.remove("is-leaving"), 700);
+      };
+
+      let timer = window.setInterval(showNext, 3000);
+
+      document.addEventListener("visibilitychange", () => {
+        window.clearInterval(timer);
+        if (!document.hidden) timer = window.setInterval(showNext, 3000);
+      });
+
+      if (!motionOK()) {
+        window.clearInterval(timer);
+      }
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Cursor spotlight
+     ------------------------------------------------------------------------ */
+
+  const spotlight = document.querySelector(".spotlight");
+
+  if (spotlight && pointerOK()) {
+    let pointerX = window.innerWidth / 2;
+    let pointerY = window.innerHeight / 3;
+    let spotX = pointerX;
+    let spotY = pointerY;
+    let spotFrame = 0;
+
+    const paintSpot = () => {
+      spotX += (pointerX - spotX) * 0.12;
+      spotY += (pointerY - spotY) * 0.12;
+
+      spotlight.style.setProperty("--spot-x", spotX.toFixed(1) + "px");
+      spotlight.style.setProperty("--spot-y", spotY.toFixed(1) + "px");
+
+      const settled = Math.abs(pointerX - spotX) < 0.4 && Math.abs(pointerY - spotY) < 0.4;
+      spotFrame = settled ? 0 : window.requestAnimationFrame(paintSpot);
+    };
+
+    window.addEventListener(
+      "pointermove",
+      (event) => {
+        if (event.pointerType === "touch") return;
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+        root.classList.add("has-pointer");
+        if (!spotFrame) spotFrame = window.requestAnimationFrame(paintSpot);
+      },
+      { passive: true }
+    );
+
+    document.addEventListener("pointerleave", () => root.classList.remove("has-pointer"));
+  }
+
+  /* ------------------------------------------------------------------------
+     Custom cursor
+     ------------------------------------------------------------------------ */
+
+  if (pointerOK()) {
+    const dot = document.querySelector(".cursor-dot");
+    const ring = document.querySelector(".cursor-ring");
+
+    if (dot && ring) {
+      let mouseX = -100;
+      let mouseY = -100;
+      let ringX = -100;
+      let ringY = -100;
+      let cursorFrame = 0;
+      let shown = false;
+
+      const paintCursor = () => {
+        ringX += (mouseX - ringX) * 0.16;
+        ringY += (mouseY - ringY) * 0.16;
+
+        dot.style.transform = "translate3d(" + mouseX + "px," + mouseY + "px,0)";
+        ring.style.transform =
+          "translate3d(" + ringX.toFixed(2) + "px," + ringY.toFixed(2) + "px,0)";
+
+        const settled = Math.abs(mouseX - ringX) < 0.2 && Math.abs(mouseY - ringY) < 0.2;
+        cursorFrame = settled ? 0 : window.requestAnimationFrame(paintCursor);
+      };
+
+      window.addEventListener(
+        "pointermove",
+        (event) => {
+          if (event.pointerType === "touch") return;
+
+          mouseX = event.clientX;
+          mouseY = event.clientY;
+
+          if (!shown) {
+            ringX = mouseX;
+            ringY = mouseY;
+            shown = true;
+            root.classList.add("has-custom-cursor");
+          }
+
+          if (!cursorFrame) cursorFrame = window.requestAnimationFrame(paintCursor);
+        },
+        { passive: true }
+      );
+
+      const hoverTargets = "a, button, [data-cursor]";
+
+      document.addEventListener("pointerover", (event) => {
+        if (event.target.closest && event.target.closest(hoverTargets)) {
+          root.classList.add("cursor-is-hover");
+        }
+      });
+
+      document.addEventListener("pointerout", (event) => {
+        if (event.target.closest && event.target.closest(hoverTargets)) {
+          root.classList.remove("cursor-is-hover");
+        }
+      });
+
+      document.addEventListener("pointerleave", () => {
+        root.classList.remove("has-custom-cursor");
+        shown = false;
+      });
+
+      window.addEventListener("blur", () => root.classList.remove("has-custom-cursor"));
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Magnetic buttons
+     ------------------------------------------------------------------------ */
+
+  if (pointerOK()) {
+    const magnets = Array.from(document.querySelectorAll(".magnetic"));
+    const strength = 0.22;
+
+    magnets.forEach((magnet) => {
+      let targetX = 0;
+      let targetY = 0;
+      let currentX = 0;
+      let currentY = 0;
+      let frame = 0;
+
+      const animate = () => {
+        currentX += (targetX - currentX) * 0.18;
+        currentY += (targetY - currentY) * 0.18;
+
+        magnet.style.transform =
+          "translate3d(" + currentX.toFixed(2) + "px," + currentY.toFixed(2) + "px,0)";
+
+        const settled = Math.abs(targetX - currentX) < 0.1 && Math.abs(targetY - currentY) < 0.1;
+        frame = settled ? 0 : window.requestAnimationFrame(animate);
+      };
+
+      const start = () => {
+        if (!frame) frame = window.requestAnimationFrame(animate);
+      };
+
+      magnet.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "touch") return;
+        const rect = magnet.getBoundingClientRect();
+        targetX = (event.clientX - (rect.left + rect.width / 2)) * strength;
+        targetY = (event.clientY - (rect.top + rect.height / 2)) * strength;
+        start();
+      });
+
+      magnet.addEventListener("pointerleave", () => {
+        targetX = 0;
+        targetY = 0;
+        start();
+      });
+    });
   }
 
   /* ------------------------------------------------------------------------
