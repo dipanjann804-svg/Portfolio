@@ -385,17 +385,6 @@ main {
   }
 }
 
-@view-transition {
-  navigation: auto;
-}
-
-::view-transition-old(root) {
-  animation: page-enter 0.18s var(--ease) reverse both;
-}
-
-::view-transition-new(root) {
-  animation: page-enter 0.26s var(--ease-out) both;
-}
 
 /* --------------------------------------------------------------------------
    Header / navigation
